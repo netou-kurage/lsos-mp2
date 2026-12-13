@@ -83,3 +83,17 @@ No numerical value was taken from AI-generated text.
 ## License
 
 Apache-2.0. See `LICENSE`.
+
+## RC-Krylov-SOS (QBench)
+`adapter_v11.py` implements RC-Krylov-SOS: a pair-amplitude-selected
+CASCI(3+3) wavefunction embedded in a 4+4 space, augmented with three
+residual-contracted Krylov directions (denominator clip 0.05 Eh) and
+diagonalized as a non-diagonal effective Hamiltonian, plus a scaled
+opposite-spin MP2 complement (c_os = 1.3) with internal subtraction.
+Paper: https://nibcue.com/nc.2612.00007
+`result.json` is the submitted QBench operator-benchmark-v2 measurement
+(first complete low-load run, single thread, PySCF 2.15.1).
+Reproduce with the official kit:
+`python benchmark.py --adapter adapter_v11.py --method rc-krylov-sos --output small.json`
+`python scale.py --adapter adapter_v11.py --method rc-krylov-sos --input small.json --output result.json`
+`node report.mjs result.json`
