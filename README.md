@@ -97,3 +97,14 @@ Reproduce with the official kit:
 `python benchmark.py --adapter adapter_v11.py --method rc-krylov-sos --output small.json`
 `python scale.py --adapter adapter_v11.py --method rc-krylov-sos --input small.json --output result.json`
 `node report.mjs result.json`
+
+### v16 update (2026-12-17)
+`adapter_v16_submission.py` is the current submitted configuration:
+adaptive 4-point Laplace quadrature for the OS kernel, Krylov residual
+stop 3e-3 (at most 3 directions), and the numerical thresholds stated in
+the adapter header and the updated paper. `result_v16.json` is its
+QBench operator-benchmark-v2 measurement (complete re-measurement after
+a time-unstable HF reference in the first run; single thread, PySCF
+2.15.1; local kit score 88.79, upper 98.79, coverage 0.9, projection
+unassessed locally). Reproduce with the official kit using
+`--adapter adapter_v16_submission.py --method u-rc-krylov-sos-f6f4f184`.
