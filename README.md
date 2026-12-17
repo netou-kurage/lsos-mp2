@@ -108,3 +108,16 @@ a time-unstable HF reference in the first run; single thread, PySCF
 2.15.1; local kit score 88.79, upper 98.79, coverage 0.9, projection
 unassessed locally). Reproduce with the official kit using
 `--adapter adapter_v16_submission.py --method u-rc-krylov-sos-f6f4f184`.
+
+### v18 update (2026-12-18)
+`adapter_v18_submission.py` is the current submitted configuration:
+linear Cholesky rank budget (rank <= max(24, n)), adaptive 3-point
+Laplace quadrature for the OS kernel, Krylov residual stop 1.3e-2
+(at most 3 directions), symmetrized correction vectors with a
+singlet-sector exact-pspace fallback, and the numerical thresholds
+stated in the updated paper. `result_v18.json` is its QBench
+operator-benchmark-v2 measurement (complete run, single thread,
+PySCF 2.15.1; accuracy axis 99.5539, scale times 48 orbitals
+0.015 s / 80 orbitals 0.038 s, projection unassessed locally).
+Reproduce with the official kit using
+`--adapter adapter_v18_submission.py --method u-rc-krylov-sos-f6f4f184`.
